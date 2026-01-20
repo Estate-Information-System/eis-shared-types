@@ -17,6 +17,6 @@ module.exports = {
     token: process.env.GITHUB_TOKEN,
   },
   hooks: {
-    "before:init": ["npm run lint", "npm run format", "npm run build"],
+    "before:init": ["npm run lint", "npm run format"],
   },
 };

@@ -144,6 +144,16 @@ export var ToiletTypeEnum;
     ToiletTypeEnum["In"] = "in";
     ToiletTypeEnum["Out"] = "out";
 })(ToiletTypeEnum || (ToiletTypeEnum = {}));
+/** Наличие и тип балкона */
+export var BalconyEnum;
+(function (BalconyEnum) {
+    /** Балкон есть */
+    BalconyEnum["Yes"] = "yes";
+    /** Балкон есть и застеклен */
+    BalconyEnum["Glazed"] = "glazed";
+    /** Балкона нет */
+    BalconyEnum["No"] = "no";
+})(BalconyEnum || (BalconyEnum = {}));
 export var WaterTypeEnum;
 (function (WaterTypeEnum) {
     WaterTypeEnum["Central"] = "central";
