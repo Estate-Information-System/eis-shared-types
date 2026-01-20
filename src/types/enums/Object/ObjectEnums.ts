@@ -144,6 +144,16 @@ export enum ToiletTypeEnum {
   Out = "out",
 }
 
+/** Наличие и тип балкона */
+export enum BalconyEnum {
+  /** Балкон есть */
+  Yes = "yes",
+  /** Балкон есть и застеклен */
+  Glazed = "glazed",
+  /** Балкона нет */
+  No = "no",
+}
+
 export enum WaterTypeEnum {
   Central = "central",
   Borehole = "borehole",
