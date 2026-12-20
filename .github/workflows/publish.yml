@@ -5,29 +5,40 @@ on:
     tags:
       - "v*" # Запускать workflow при пуше тегов, начинающихся с "v"
 
+permissions:
+  contents: read
+
 jobs:
   publish:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          registry-url: "https://registry.npmjs.org/"
+
       - name: Verify package version
         run: |
           CURRENT_VERSION=$(node -p "require('./package.json').version")
-          if npm view @estate-information-system/shared-types version | grep -q "$CURRENT_VERSION"; then
+          if [ -n "$(npm view "@estate-information-system/shared-types@$CURRENT_VERSION" version 2>/dev/null)" ]; then
             echo "Version $CURRENT_VERSION already exists in NPM."
             exit 1
           fi
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: "16"
-          registry-url: "https://registry.npmjs.org/"
-
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run format:check
 
       - name: Build package
         run: npm run build
